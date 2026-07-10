@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Pro - BLACKOUT E-SPORT</title>
+    <style>
+        :root {
+            --primary: #111827;
+            --primary-light: #1f2937;
+            --accent: #ff4a00;
+            --success: #10b981;
+            --success-bg: #d1e7dd;
+            --danger: #ef4444;
+            --danger-bg: #fca5a5;
+            --warning: #f59e0b;
+            --warning-bg: #fef3c7;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --border: #cbd5e1;
+            --info: #06b6d4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--accent);
+            font-size: 26px;
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 20px 0 10px 0;
+            color: #f1f5f9;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #334155;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent);
+        }
+        .card.success { border-left-color: var(--success); }
+        .card.live-card { border-left-color: var(--info); }
+
+        .card-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .input-inline {
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            padding: 4px 8px;
+            border-radius: 4px;
+            width: 100%;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* Formulários */
+        .form-container {
+            background: #334155;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .form-group input, .form-group select {
+            padding: 8px 12px;
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        /* Área de Jogadores */
+        .players-builder {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border: 1px solid #475569;
+        }
+        .player-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .btn-add {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-add:hover { background: #e04300; }
+
+        /* Tabelas */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #334155;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--primary-light);
+            color: white;
+            padding: 12px 16px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #475569;
+            color: #e2e8f0;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge.paid { background-color: var(--success); color: white; }
+        .badge.pending { background-color: var(--danger); color: white; }
+
+        .btn-action {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px 8px;
+            border-radius: 4px;
+        }
+        .btn-action:hover { background: #475569; }
+        
+        .mvp-box {
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px dashed var(--warning);
+            font-size: 13px;
+            color: var(--warning);
+            margin-top: 10px;
+        }
+
+        .auto-input {
+            background: #1e293b !important;
+            color: #a855f7 !important;
+            font-weight: bold;
+            border: 1px solid #a855f7 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>💥 BLACKOUT E-SPORT - Painel de Controle de Torneios</h1>
+    </header>
+
+    <!-- Configurações Dinâmicas e Dashboard -->
+    <div class="dashboard">
+        <div class="card">
+            <div class="card-title">Configurar Campeonato</div>
+            <label style="font-size:11px; color:#cbd5e1;">Taxa de Inscrição:</label>
+            <input type="number" id="global-fee" class="input-inline" value="35.00" onchange="updateDashboard()">
+            <label style="font-size:11px; color:#cbd5e1; margin-top:5px; display:block;">Total de Quedas:</label>
+            <input type="number" id="total-rounds" class="input-inline" value="4" onchange="updateDashboard()">
+        </div>
+        <div class="card success">
+            <div class="card-title">Resumo Financeiro</div>
+            <div id="stats-teams" style="margin-top: 5px;">Times: 0</div>
+            <div id="stats-confirmed">Confirmados: 0</div>
+            <div id="stats-revenue" style="font-weight: bold; color: var(--success);">Caixa: R$ 0,00</div>
+        </div>
+        <div class="card live-card">
+            <div class="card-title">Link Oficial da Transmissão (Live)</div>
+            <input type="text" id="live-url" class="input-inline" value="https://youtube.com/@blackout.e-sport?si=T3AD1jJ-qxn-4E27" placeholder="Link da Live do Campeonato">
+        </div>
+    </div>
+
+    <!-- Formulário Equipe e Jogadores -->
+    <div class="form-container">
+        <div class="section-title" id="form-action-title" style="margin-top:0;">⚡ Inscrição / Edição de Equipe</div>
+        <form id="team-form" onsubmit="handleFormSubmit(event)">
+            <input type="hidden" id="edit-index" value="">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="teamName">Nome do Time</label>
+                    <input type="text" id="teamName" placeholder="Ex: Vigia e-Sports" required>
+                </div>
+                <div class="form-group">
+                    <label for="captain">Capitão</label>
+                    <input type="text" id="captain" placeholder="Ex: João Silva" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">WhatsApp (DDD + Número)</label>
+                    <input type="text" id="phone" placeholder="Ex: 91981234567" required>
+                </div>
+                <div class="form-group">
+                    <label for="payment">Pagamento</label>
+                    <select id="payment" required>
+                        <option value="Sim">Confirmado</option>
+                        <option value="Pendente" selected>Pendente</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="players-builder">
+                <div style="font-size: 13px; font-weight: bold; margin-bottom: 10px; color: var(--accent);">🎮 Line-Up (Nicks e IDs):</div>
+                <div id="players-list-inputs">
+                    <!-- Gerado dinamicamente -->
+                </div>
+            </div>
+
+            <div style="margin-top: 15px; display: flex; gap: 10px;">
+                <button type="submit" id="btn-submit-form" class="btn-add">Salvar Equipe</button>
+                <button type="button" class="btn-action" onclick="clearForm()">Limpar / Cancelar</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Lançamento de Pontos por Queda -->
+    <div class="form-container" style="border-top: 3px solid var(--info);">
+        <div class="section-title" style="margin-top:0; color: var(--info);">🎯 Lançamento de Quedas (Notificação Automática ao Salvar)</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Selecionar Equipe</label>
+                <select id="score-team-select"></select>
+            </div>
+            <div class="form-group">
+                <label>Número da Queda</label>
+                <select id="score-round-select" onchange="updateMvpDisplay()"></select>
+            </div>
+            <div class="form-group">
+                <label>Deu BOOYAH? (12 Pts)</label>
+                <select id="score-booyah">
+                    <option value="Não">Não (0 pts)</option>
+                    <option value="Sim">Sim (12 pts)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Abates (Kills da Equipe)</label>
+                <input type="number" id="score-kills" value="0" min="0">
+            </div>
+            <div class="form-group" style="border-left: 2px dashed var(--warning); padding-left: 10px;">
+                <label style="color: var(--warning);">👑 Nick MVP da Queda</label>
+                <input type="text" id="score-mvp-player" placeholder="Ex: Nobru">
+            </div>
+            <div class="form-group">
+                <label style="color: var(--warning);">💀 Kills do MVP</label>
+                <input type="number" id="score-mvp-kills" value="0" min="0">
+            </div>
+            <button type="button" class="btn-add" style="background: var(--info);" onclick="saveRoundScore()">Gravar Queda & Notificar</button>
+        </div>
+        <div id="mvp-round-container">
+            <!-- Informação do MVP por queda em tempo real -->
+        </div>
+    </div>
+
+    <!-- Tabela Geral de Classificação Automática -->
+    <div class="section-title">📊 Classificação Geral do Campeonato (Rank Automático)</div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pos</th>
+                    <th>Nome do Time</th>
+                    <th>Capitão / Zap</th>
+                    <th>Status Pag.</th>
+                    <th>Line-Up (Nick/ID)</th>
+                    <th>Total Booyahs</th>
+                    <th>Total Kills</th>
+                    <th>Pts Totais</th>
+                    <th>Ações / Notificar</th>
+                </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+        </table>
+    </div>
+
+    <!-- Encerramento do Evento Totalmente Automatizado -->
+    <div class="form-container" style="border-top: 3px solid #a855f7;">
+        <div class="section-title" style="margin-top:0; color: #a855f7;">👑 Painel Automático do Campeão (Fim de Torneio)</div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Equipe Campeã Automática</label>
+                <input type="text" id="end-winner" class="auto-input" readonly placeholder="Calculando #1...">
+            </div>
+            <div class="form-group">
+                <label>Total de BOOYAHs da Campeã</label>
+                <input type="text" id="end-booyahs" class="auto-input" readonly placeholder="0">
+            </div>
+            <div class="form-group">
+                <label>MVP Global do Campeonato</label>
+                <input type="text" id="end-mvp" class="auto-input" readonly placeholder="Calculando maior pontuador...">
+            </div>
+            <button type="button" class="btn-add" style="background: #a855f7; color: white;" onclick="broadcastFinalResult()">📢 Notificar Todos os Capitães</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const INSTAGRAM_URL = "https://www.instagram.com/bkt_blackout.esport?igsh=MXI2cmc3YndwanF2aA==";
+    
+    let teamsData = [
+        { 
+            id: "t1", name: "Vigia e-Sports", captain: "João Silva", phone: "91981234567", payment: "Sim",
+            players: [{nick: "Vigia_Mestre", id: "1234567"}, {nick: "BKT_Rush", id: "7654321"}],
+            rounds: { 
+                1: {booyah: "Sim", kills: 10, mvpPlayer: "Vigia_Mestre", mvpKills: 6}, 
+                2: {booyah: "Não", kills: 4, mvpPlayer: "BKT_Rush", mvpKills: 3} 
+            }
+        },
+        { 
+            id: "t2", name: "Tropas do Norte", captain: "Marcos", phone: "91982345678", payment: "Pendente",
+            players: [{nick: "Norte_Kill", id: "1122334"}],
+            rounds: { 
+                1: {booyah: "Não", kills: 14, mvpPlayer: "Norte_Kill", mvpKills: 8}, 
+                2: {booyah: "Sim", kills: 2, mvpPlayer: "Norte_Kill", mvpKills: 2} 
+            }
+        }
+    ];
+
+    function buildPlayerInputs() {
+        const container = document.getElementById('players-list-inputs');
+        container.innerHTML = '';
+        for (let i = 1; i <= 5; i++) {
+            container.innerHTML += `
+                <div class="player-row">
+                    <input type="text" id="p-nick-${i}" placeholder="Nick Jogador ${i}">
+                    <input type="text" id="p-id-${i}" placeholder="ID Conta ${i}">
+                </div>
+            `;
+        }
+    }
+
+    function updateDashboard() {
+        const fee = parseFloat(document.getElementById('global-fee').value) || 0;
+        const totalRounds = parseInt(document.getElementById('total-rounds').value) || 1;
+        
+        let confirmedCount = 0;
+        teamsData.forEach(t => { if (t.payment === 'Sim') confirmedCount++; });
+
+        document.getElementById('stats-teams').innerText = `Times: ${teamsData.length}`;
+        document.getElementById('stats-confirmed').innerText = `Confirmados: ${confirmedCount}`;
+        document.getElementById('stats-revenue').innerText = `Caixa: R$ ${(confirmedCount * fee).toFixed(2).replace('.', ',')}`;
+
+        const roundSelect = document.getElementById('score-round-select');
+        const currentSelectedRound = roundSelect.value;
+        roundSelect.innerHTML = '';
+        for(let i = 1; i <= totalRounds; i++){
+            roundSelect.innerHTML += `<option value="${i}">Queda ${i}</option>`;
+        }
+        if(currentSelectedRound && currentSelectedRound <= totalRounds) roundSelect.value = currentSelectedRound;
+
+        const teamSelect = document.getElementById('score-team-select');
+        teamSelect.innerHTML = '';
+        teamsData.forEach((t) => {
+            teamSelect.innerHTML += `<option value="${t.id}">${t.name}</option>`;
+        });
+
+        calculateScoresAndRender();
+        updateMvpDisplay();
+    }
+
+    function calculateScoresAndRender() {
+        teamsData.forEach(team => {
+            team.totalBooyahs = 0;
+            team.totalKills = 0;
+            team.totalPoints = 0;
+            
+            for (let r in team.rounds) {
+                const deuBooyah = team.rounds[r].booyah === "Sim";
+                team.totalBooyahs += deuBooyah ? 1 : 0;
+                team.totalKills += parseInt(team.rounds[r].kills || 0);
+            }
+            team.totalPoints = (team.totalBooyahs * 12) + team.totalKills;
+        });
+
+        // Rank Automático
+        teamsData.sort((a, b) => b.totalPoints - a.totalPoints);
+
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+
+        teamsData.forEach((team, index) => {
+            let playersHtml = team.players.map(p => `• ${p.nick} (ID: ${p.id})`).join('<br>');
+            if(!playersHtml) playersHtml = "<i style='color:gray;'>Nenhum jogador</i>";
+
+            const badge = team.payment === 'Sim' ? '<span class="badge paid">Confirmado</span>' : '<span class="badge pending">Pendente</span>';
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>#${index + 1}</strong></td>
+                <td><strong style="color:var(--accent);">${team.name}</strong></td>
+                <td>${team.captain}<br><small style="color:#94a3b8;">${team.phone}</small></td>
+                <td>${badge}</td>
+                <td style="font-size:12px;">${playersHtml}</td>
+                <td>🥇 ${team.totalBooyahs} Booyah(s)</td>
+                <td>💀 ${team.totalKills} Kills</td>
+                <td><strong style="color:var(--success); font-size:16px;">${team.totalPoints} pts</strong></td>
+                <td>
+                    <button class="btn-action" onclick="sendUpdateNotification('${team.id}')">📱 Enviar</button>
+                    <button class="btn-action" onclick="editTeam('${team.id}')">✏️</button>
+                    <button class="btn-action" onclick="deleteTeam('${team.id}')" style="color:var(--danger); border-color:var(--danger);">&times;</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        autoCalculateTournamentEnd();
+    }
+
+    // Calcula dinamicamente o MVP da queda selecionada no painel de lançamento
+    function updateMvpDisplay() {
+        const roundNum = document.getElementById('score-round-select').value;
+        const container = document.getElementById('mvp-round-container');
+        if(!roundNum) return;
+
+        let maxKills = -1;
+        let mvpName = "";
+        let belongsToTeam = "";
+
+        teamsData.forEach(team => {
+            if(team.rounds && team.rounds[roundNum]) {
+                const kills = parseInt(team.rounds[roundNum].mvpKills || 0);
+                const pName = team.rounds[roundNum].mvpPlayer || "";
+                if(kills > maxKills && pName !== "") {
+                    maxKills = kills;
+                    mvpName = pName;
+                    belongsToTeam = team.name;
+                }
+            }
+        });
+
+        if(maxKills > -1 && mvpName !== "") {
+            container.innerHTML = `
+                <div class="mvp-box">
+                    👑 <strong>MVP Atual da Queda ${roundNum}:</strong> JOGADOR <strong>${mvpName}</strong> (Time: ${belongsToTeam}) com <strong>${maxKills} Kills</strong> isoladas!
+                </div>`;
+        } else {
+            container.innerHTML = `<div class="mvp-box">Nenhum MVP lançado ou registrado para a Queda ${roundNum} ainda.</div>`;
+        }
+    }
+
+   // Algoritmo que automatiza os resultados finais da Blackout
+    function autoCalculateTournamentEnd() {
+        if(teamsData.length === 0) return;
+
+        // O #1 da tabela após o Sort já é o Campeão Oficial
+        const champion = teamsData[0];
+        document.getElementById('end-winner').value = champion.name;
+        document.getElementById('end-booyahs').value = champion.totalBooyahs;
+
+        // Descobrir o MVP Global somando os registros de kills dos jogadores por queda
+        let globalMvpMap = {};
+        teamsData.forEach(team => {
+            for (let r in team.rounds) {
+                const pName = team.rounds[r].mvpPlayer;
+                const pKills = parseInt(team.rounds[r].mvpKills || 0);
+                if(pName) {
+                    if(!globalMvpMap[pName]) {
+                        globalMvpMap[pName] = { kills: 0, teamName: team.name };
+                    }
+                    globalMvpMap[pName].kills += pKills;
+                }
+            }
+        });
+
+        let topMvpName = "Nenhum lançado";
+        let topMvpKills = 0;
+        let topMvpTeam = "";
+
+        for(let player in globalMvpMap) {
+            if(globalMvpMap[player].kills > topMvpKills) {
+                topMvpKills = globalMvpMap[player].kills;
+                topMvpName = player;
+                topMvpTeam = globalMvpMap[player].teamName;
+            }
+        }
+
+        if(topMvpKills > 0) {
+            document.getElementById('end-mvp').value = `${topMvpName} (${topMvpTeam}) - Total: ${topMvpKills} Kills`;
+        } else {
+            document.getElementById('end-mvp').value = "Aguardando dados de MVP...";
+        }
+    }
+
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        const editId = document.getElementById('edit-index').value;
+
+        let loadedPlayers = [];
+        for(let i = 1; i <= 5; i++) {
+            const nick = document.getElementById(`p-nick-${i}`).value.trim();
+            const id = document.getElementById(`p-id-${i}`).value.trim();
+            if(nick || id) {
+                loadedPlayers.push({nick: nick || "Sem Nick", id: id || "Sem ID"});
+            }
+        }
+
+        if (editId === "") {
+            const newTeam = {
+                id: "t_" + Date.now(),
+                name: document.getElementById('teamName').value,
+                captain: document.getElementById('captain').value,
+                phone: document.getElementById('phone').value.replace(/\D/g, ''),
+                payment: document.getElementById('payment').value,
+                players: loadedPlayers,
+                rounds: {}
+            };
+            teamsData.push(newTeam);
+        } else {
+            const teamIndex = teamsData.findIndex(t => t.id === editId);
+            if(teamIndex !== -1) {
+                teamsData[teamIndex].name = document.getElementById('teamName').value;
+                teamsData[teamIndex].captain = document.getElementById('captain').value;
+                teamsData[teamIndex].phone = document.getElementById('phone').value.replace(/\D/g, '');
+                teamsData[teamIndex].payment = document.getElementById('payment').value;
+                teamsData[teamIndex].players = loadedPlayers;
+            }
+        }
+
+        clearForm();
+        updateDashboard();
+    }
+
+    function saveRoundScore() {
+        const teamId = document.getElementById('score-team-select').value;
+        const roundNum = document.getElementById('score-round-select').value;
+        const booyahValue = document.getElementById('score-booyah').value;
+        const kills = parseInt(document.getElementById('score-kills').value) || 0;
+        const mvpPlayer = document.getElementById('score-mvp-player').value.trim();
+        const mvpKills = parseInt(document.getElementById('score-mvp-kills').value) || 0;
+
+        if(!teamId) return;
+
+        const teamIndex = teamsData.findIndex(t => t.id === teamId);
+        if(teamIndex === -1) return;
+
+        if(!teamsData[teamIndex].rounds) teamsData[teamIndex].rounds = {};
+        teamsData[teamIndex].rounds[roundNum] = { 
+            booyah: booyahValue, 
+            kills: kills,
+            mvpPlayer: mvpPlayer,
+            mvpKills: mvpKills
+        };
+
+        updateDashboard();
+        
+        // Disparo imediato e automatizado ao capitão da equipe editada
+        sendUpdateNotification(teamId);
+    }
+
+    function editTeam(id) {
+        const team = teamsData.find(t => t.id === id);
+        if(!team) return;
+
+        document.getElementById('edit-index').value = team.id;
+        document.getElementById('teamName').value = team.name;
+        document.getElementById('captain').value = team.captain;
+        document.getElementById('phone').value = team.phone;
+        document.getElementById('payment').value = team.payment;
+
+        buildPlayerInputs();
+        team.players.forEach((p, i) => {
+            if(i < 5) {
+                document.getElementById(`p-nick-${i+1}`).value = p.nick;
+                document.getElementById(`p-id-${i+1}`).value = p.id;
+            }
+        });
+
+        document.getElementById('form-action-title').innerText = "✏️ Editando Equipe";
+    }
+
+    function deleteTeam(id) {
+        const teamIndex = teamsData.findIndex(t => t.id === id);
+        if(teamIndex !== -1 && confirm(`Remover permanentemente a equipe ${teamsData[teamIndex].name}?`)) {
+            teamsData.splice(teamIndex, 1);
+            updateDashboard();
+        }
+    }
+
+    function clearForm() {
+        document.getElementById('team-form').reset();
+        document.getElementById('edit-index').value = "";
+        document.getElementById('form-action-title').innerText = "⚡ Inscrição / Edição de Equipe";
+        buildPlayerInputs();
+    }
+
+    function sendUpdateNotification(id) {
+        const team = teamsData.find(t => t.id === id);
+        if(!team) return;
+
+        const live = document.getElementById('live-url').value;
+        const totalRounds = document.getElementById('total-rounds').value;
+
+        let msg = `🎮 *BLACKOUT E-SPORT - RELATÓRIO DE QUEDAS* 🎮\n\n`;
+        msg += `Olá *${team.captain}*, capitão da equipe *${team.name}*.\n`;
+        msg += `Seu desempenho foi atualizado no sistema com sucesso:\n\n`;
+        
+        msg += `📊 *Pontuação Acumulada:* ${team.totalPoints} pts\n`;
+        msg += `🥇 *Total de Booyahs:* ${team.totalBooyahs}\n`;
+        msg += `💀 *Total de Abates:* ${team.totalKills} Kills\n\n`;
+
+        msg += `📌 *Histórico Detalhado por Queda (Total: ${totalRounds}):*\n`;
+        for(let i = 1; i <= totalRounds; i++) {
+            if(team.rounds && team.rounds[i]) {
+                const pBooyah = team.rounds[i].booyah === "Sim" ? "💥 BOOYAH! (12 pts)" : "❌ Sem Booyah (0 pts)";
+                const rMvp = team.rounds[i].mvpPlayer ? `\n   👑 MVP da Queda: ${team.rounds[i].mvpPlayer} (+${team.rounds[i].mvpKills} Kills)` : "";
+                msg += `🔹 *Queda ${i}:* ${pBooyah} | 💀 Kills Equipe: ${team.rounds[i].kills}${rMvp}\n`;
+            } else {
+                msg += `🔹 *Queda ${i}:* Aguardando partida\n`;
+            }
+        }
+
+        msg += `\n📺 *Link Direto da Transmissão (Assista Agora):*\n🔗 ${live}\n\n`;
+        msg += `📱 *Siga nosso Instagram:* \n🔗 ${INSTAGRAM_URL}`;
+
+        window.open(`https://wa.me/55${team.phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function broadcastFinalResult() {
+        const winner = document.getElementById('end-winner').value;
+        const booyahs = document.getElementById('end-booyahs').value;
+        const mvp = document.getElementById('end-mvp').value;
+
+        if(teamsData.length === 0) {
+            alert("Nenhuma equipe cadastrada para disparar o encerramento.");
+            return;
+        }
+
+        let msg = `🏆 *FIM DE TORNEIO - BLACKOUT E-SPORT* 🏆\n\n`;
+        msg += `O campeonato foi encerrado de forma oficial! A diretoria agradece a presença de todas as equipes operando no servidor.\n\n`;
+        msg += `🥇 *GRANDE CAMPEÃ DO TORNEIO:* ${winner}\n`;
+        msg += `🔥 *Total de Booyahs da Campeã:* ${booyahs} BOOYAH(s)\n`;
+        msg += `🎖️ *MVP Global Isolado:* ${mvp}\n\n`;
+        msg += `Parabéns aos novos donos da call! O ranking geral com as posições completas de cada time foi postado na nossa rede social.\n\n`;
+        msg += `📱 *Instagram Oficial BLACKOUT E-SPORT:* \n🔗 ${INSTAGRAM_URL}`;
+
+        alert("Abrindo canais do WhatsApp para notificar automaticamente todos os capitães...");
+        teamsData.forEach(team => {
+            window.open(`https://wa.me/55${team.phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+    }
+
+    window.onload = () => {
+        buildPlayerInputs();
+        updateDashboard();
+    };
+</script>
+
+</body>
+</html>
